@@ -38,9 +38,29 @@
     </div>
   </section>
 
-  <section class="prompt-panel" [class.paused]="isPaused()">
+  <section class="timer-settings" aria-labelledby="timer-heading">
+    <div>
+      <label id="timer-heading" for="question-time">Time per question</label>
+      <p>Set the countdown before drawing each question.</p>
+    </div>
+    <div class="timer-input">
+      <input
+        id="question-time"
+        type="number"
+        min="5"
+        max="600"
+        step="5"
+        [value]="timerSeconds()"
+        (input)="updateTimer($event)"
+        (change)="commitTimer($event)"
+      />
+      <span>seconds</span>
+    </div>
+  </section>
+
+  <section class="prompt-panel" [class.paused]="isPaused()" [class.expired]="timerExpired()">
     <div class="prompt-label">
-      <span><i aria-hidden="true"></i> {{ isPaused() ? 'ON A BREAK' : 'READY TO ASK' }}</span>
+      <span><i aria-hidden="true"></i> {{ isPaused() ? 'ON A BREAK' : timerExpired() ? "TIME'S UP" : 'READY TO ASK' }}</span>
       <span>{{ asked().size }} / {{ questions.length }} asked</span>
     </div>
 
@@ -49,14 +69,18 @@
         <span class="prompt-icon" aria-hidden="true">☕</span>
         <h2>Take your time.</h2>
         <p>The current prompt is hidden until you're ready to resume.</p>
+      } @else if (currentQuestion()) {
+        <span class="prompt-icon" aria-hidden="true">“</span>
+        <p class="question">{{ currentQuestion() }}</p>
+        <div class="question-timer" [class.finished]="timerExpired()">
+          <span>{{ timerExpired() ? "TIME'S UP" : 'TIME REMAINING' }}</span>
+          <strong>{{ timerDisplay() }}</strong>
+        </div>
+        <small>{{ timerExpired() ? 'This question will stay here until you draw the next one.' : 'Read it aloud, let everyone react, then draw the next one.' }}</small>
       } @else if (remaining() === 0) {
         <span class="prompt-icon" aria-hidden="true">✦</span>
         <h2>That's every question!</h2>
         <p>Reset the session when the group is ready to play again.</p>
-      } @else if (currentQuestion()) {
-        <span class="prompt-icon" aria-hidden="true">“</span>
-        <p class="question">{{ currentQuestion() }}</p>
-        <small>Read it aloud, let everyone react, then draw the next one.</small>
       } @else {
         <span class="prompt-icon" aria-hidden="true">✳</span>
         <h2>Ready when you are.</h2>
@@ -65,7 +89,7 @@
     </div>
 
     <div class="host-actions">
-      <button type="button" class="secondary" (click)="toggleBreak()" [disabled]="currentQuestion() === '' || remaining() === 0">
+      <button type="button" class="secondary" (click)="toggleBreak()" [disabled]="currentQuestion() === '' || timerExpired()">
         {{ isPaused() ? '▶ Resume game' : '☕ Take a break' }}
       </button>
       <button type="button" class="primary" (click)="drawQuestion()" [disabled]="remaining() === 0 || isPaused()">

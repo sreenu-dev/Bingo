@@ -20,17 +20,29 @@ h1 em { color: #df805f; font-weight: 400; }
 .counter strong, .counter span { display: block; }
 .counter strong { color: #527362; font: 42px/1 Georgia, serif; }
 .counter span { margin-top: 5px; color: #98a49b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.timer-settings { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 14px; padding: 14px 18px; border: 1px solid #dfe6dc; border-radius: 12px; background: #fffefa; }
+.timer-settings label { color: #527362; font-size: 12px; font-weight: 800; }
+.timer-settings p { margin-top: 3px; color: #98a49b; font-size: 11px; }
+.timer-input { display: flex; align-items: center; gap: 8px; color: #788b7e; font-size: 11px; font-weight: 700; }
+.timer-input input { width: 84px; padding: 9px 10px; border: 1px solid #cfd9cf; border-radius: 8px; background: #f8faf5; color: #315d50; font: 700 15px "Segoe UI", sans-serif; }
+.timer-input input:focus { border-color: #527362; outline: 3px solid #5273621f; }
 .prompt-panel { overflow: hidden; border: 1px solid #dfe6dc; border-radius: 16px; background: #fffefa; box-shadow: 0 15px 45px #315d500c; }
 .prompt-panel.paused { border-color: #ecd7c8; }
+.prompt-panel.expired { border-color: #e4b09a; }
 .prompt-label { display: flex; justify-content: space-between; padding: 13px 18px; border-bottom: 1px solid #e6eae3; color: #96a197; font-size: 10px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; }
 .prompt-label i { display: inline-block; width: 7px; height: 7px; margin-right: 6px; background: #69a278; border-radius: 50%; }
 .paused .prompt-label i { background: #df986f; }
+.expired .prompt-label i { background: #d66e4c; }
 .prompt-content { min-height: 340px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 45px 8%; text-align: center; }
 .prompt-icon { color: #d98b65; font: 54px/1 Georgia, serif; }
 .prompt-content h2 { margin-top: 18px; font: 34px/1.1 Georgia, serif; }
 .prompt-content p:not(.question) { max-width: 430px; margin-top: 10px; color: #89968d; font-size: 13px; line-height: 1.6; }
 .prompt-content .question { max-width: 760px; margin: 22px 0 18px; color: #294b40; font: 400 clamp(28px, 4vw, 44px)/1.25 Georgia, serif; }
 .prompt-content small { color: #98a49a; font-size: 11px; }
+.question-timer { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; padding: 9px 16px; border: 1px solid #d9e6da; border-radius: 9px; background: #f1f7ef; color: #527362; }
+.question-timer span { font-size: 9px; font-weight: 800; letter-spacing: 1.1px; }
+.question-timer strong { font: 700 24px/1 "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; }
+.question-timer.finished { border-color: #edc7b8; background: #fff3ed; color: #a1543a; }
 .host-actions { display: flex; justify-content: center; gap: 10px; padding: 17px; border-top: 1px solid #e6eae3; background: #f8faf5; }
 button { border-radius: 8px; padding: 12px 16px; font-size: 12px; font-weight: 700; }
 button:disabled { cursor: default; opacity: .45; }
@@ -48,6 +60,9 @@ button:disabled { cursor: default; opacity: .45; }
   .host-intro h1 { font-size: 34px; }
   .counter { min-width: 90px; }
   .counter strong { font-size: 32px; }
+  .timer-settings { align-items: flex-start; }
+  .timer-input { align-items: flex-start; flex-direction: column; }
+  .timer-input input { width: 76px; }
   .prompt-content { min-height: 300px; padding: 34px 22px; }
   .prompt-content .question { font-size: 29px; }
   .host-actions, .session-footer { align-items: stretch; flex-direction: column; }
