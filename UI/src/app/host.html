@@ -1,4 +1,31 @@
 <main class="host-page">
+  @if (!isUnlocked()) {
+    <section class="access-panel" aria-labelledby="host-access-title">
+      <span class="access-icon" aria-hidden="true">♢</span>
+      <p class="eyebrow"><span>✦</span> PRIVATE HOST AREA</p>
+      <h1 id="host-access-title">Enter the host <em>key.</em></h1>
+      <p class="access-copy">This page is for the game host. Enter your 4-digit key to continue.</p>
+
+      <form class="access-form" (submit)="unlockHost($event)">
+        <label for="host-key">4-digit host key</label>
+        <input
+          id="host-key"
+          type="password"
+          inputmode="numeric"
+          autocomplete="off"
+          maxlength="4"
+          pattern="[0-9]{4}"
+          placeholder="••••"
+          aria-describedby="host-key-error"
+          [value]="accessKey()"
+          (input)="updateAccessKey($event)"
+          required
+        />
+        <p id="host-key-error" class="access-error" role="alert">{{ accessError() }}</p>
+        <button type="submit" class="primary">Unlock host controls <span aria-hidden="true">↗</span></button>
+      </form>
+    </section>
+  } @else {
   <section class="host-intro">
     <div>
       <p class="eyebrow"><span>✦</span> HOST CONTROLS</p>
@@ -60,4 +87,5 @@
       ↺ Reset host session
     </button>
   </section>
+  }
 </main>

@@ -2,6 +2,8 @@ import { Component, computed, signal } from '@angular/core';
 import { CARDS } from './cards';
 
 export const HOST_SESSION_KEY = 'bingo-host-asked-funny';
+export const HOST_ACCESS_SESSION_KEY = 'bingo-host-access';
+const HOST_ACCESS_KEY = '8464';
 
 interface HostSession {
   readonly asked: readonly number[];
@@ -29,6 +31,9 @@ export function randomUnaskedIndex(
 })
 export class Host {
   protected readonly questions = CARDS[0].questions;
+  protected readonly accessKey = signal('');
+  protected readonly accessError = signal('');
+  protected readonly isUnlocked = signal(false);
   protected readonly asked = signal<ReadonlySet<number>>(new Set());
   protected readonly currentIndex = signal<number | null>(null);
   protected readonly isPaused = signal(false);
@@ -40,6 +45,35 @@ export class Host {
   });
 
   constructor() {
+    this.isUnlocked.set(this.hasHostAccess());
+    if (this.isUnlocked()) {
+      this.restore();
+    }
+  }
+
+  protected updateAccessKey(event: Event): void {
+    if (!(event.target instanceof HTMLInputElement)) return;
+
+    const key = event.target.value.replace(/\D/g, '').slice(0, 4);
+    event.target.value = key;
+    this.accessKey.set(key);
+  }
+
+  protected unlockHost(event: SubmitEvent): void {
+    event.preventDefault();
+    if (this.accessKey() !== HOST_ACCESS_KEY) {
+      this.accessError.set('That key is not correct. Please try again.');
+      return;
+    }
+
+    try {
+      sessionStorage.setItem(HOST_ACCESS_SESSION_KEY, 'unlocked');
+    } catch {
+      // Access still works for this page when the browser blocks session storage.
+    }
+
+    this.accessError.set('');
+    this.isUnlocked.set(true);
     this.restore();
   }
 
@@ -111,6 +145,14 @@ export class Host {
       this.storageError.set('');
     } catch {
       this.storageError.set('Your browser blocked session storage. Questions cannot be saved for this session.');
+    }
+  }
+
+  private hasHostAccess(): boolean {
+    try {
+      return sessionStorage.getItem(HOST_ACCESS_SESSION_KEY) === 'unlocked';
+    } catch {
+      return false;
     }
   }
 }

@@ -1,7 +1,16 @@
 import { TestBed } from '@angular/core/testing';
 import { CARDS } from './cards';
-import { Game, winningSquares } from './game';
-import { Host, HOST_SESSION_KEY, randomUnaskedIndex } from './host';
+import { Game, shuffle, winningSquares } from './game';
+import { Host, HOST_ACCESS_SESSION_KEY, HOST_SESSION_KEY, randomUnaskedIndex } from './host';
+
+describe('shuffle', () => {
+  it('returns a shuffled copy without mutating the original items', () => {
+    const items = ['a', 'b', 'c', 'd'];
+
+    expect(shuffle(items, () => 0)).toEqual(['b', 'c', 'd', 'a']);
+    expect(items).toEqual(['a', 'b', 'c', 'd']);
+  });
+});
 
 describe('winningSquares', () => {
   it('recognizes rows, columns, and both diagonals', () => {
@@ -53,9 +62,11 @@ describe('Bingo app', () => {
     await fixture.whenStable();
     const root = fixture.nativeElement as HTMLElement;
     const firstSquare = root.querySelector<HTMLButtonElement>('.square')!;
+    const firstQuestion = firstSquare.getAttribute('title');
     firstSquare.dispatchEvent(new Event('mouseenter'));
     await fixture.whenStable();
-    expect(root.querySelector('.question-preview')?.textContent).toContain(CARDS[0].questions[0]);
+    expect(CARDS[0].questions).toContain(firstQuestion);
+    expect(root.querySelector('.question-preview')?.textContent).toContain(firstQuestion);
     expect(firstSquare.getAttribute('aria-pressed')).toBe('false');
   });
 });
@@ -67,8 +78,38 @@ describe('random host questions', () => {
     expect(randomUnaskedIndex(new Set([0, 1, 2, 3]), 4)).toBeNull();
   });
 
-  it('stores asked questions in session storage and resets them', async () => {
+  it('requires the host key before showing host controls', async () => {
     sessionStorage.clear();
+    await TestBed.configureTestingModule({ imports: [Host] }).compileComponents();
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const input = root.querySelector<HTMLInputElement>('#host-key')!;
+    const submit = () => {
+      root.querySelector<HTMLFormElement>('.access-form')!.dispatchEvent(
+        new SubmitEvent('submit', { bubbles: true, cancelable: true }),
+      );
+    };
+
+    expect(root.querySelector('.prompt-panel')).toBeNull();
+    input.value = '1111';
+    input.dispatchEvent(new Event('input'));
+    submit();
+    await fixture.whenStable();
+    expect(root.querySelector('.access-error')?.textContent).toContain('not correct');
+    expect(root.querySelector('.prompt-panel')).toBeNull();
+
+    input.value = '8464';
+    input.dispatchEvent(new Event('input'));
+    submit();
+    await fixture.whenStable();
+    expect(root.querySelector('.prompt-panel')).not.toBeNull();
+    expect(sessionStorage.getItem(HOST_ACCESS_SESSION_KEY)).toBe('unlocked');
+  });
+
+  it('stores asked questions in session storage and resets them', async () => {
+    sessionStorage.setItem(HOST_ACCESS_SESSION_KEY, 'unlocked');
+    sessionStorage.removeItem(HOST_SESSION_KEY);
     await TestBed.configureTestingModule({ imports: [Host] }).compileComponents();
     const fixture = TestBed.createComponent(Host);
     await fixture.whenStable();

@@ -3,6 +3,15 @@ import { CARDS } from './cards';
 
 const SIZE = 6;
 
+export function shuffle<T>(items: readonly T[], random: () => number = Math.random): T[] {
+  const shuffled = [...items];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
 export function winningSquares(marked: ReadonlySet<number>): Set<number> {
   const lines: number[][] = [];
   for (let i = 0; i < SIZE; i++) {
@@ -24,7 +33,10 @@ export function winningSquares(marked: ReadonlySet<number>): Set<number> {
   templateUrl: './game.html',
 })
 export class Game {
-  protected readonly card = CARDS[0];
+  protected readonly card = {
+    ...CARDS[0],
+    questions: shuffle(CARDS[0].questions),
+  };
   protected readonly columns = ['A', 'B', 'C', 'D', 'E', 'F'];
   protected readonly previewIndex = signal<number | null>(null);
   protected readonly marks = signal<ReadonlySet<number>>(new Set());
