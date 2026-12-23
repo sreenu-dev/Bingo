@@ -1,96 +1,16 @@
 <div class="page">
   <header class="topbar">
-    <a class="brand" href="#" aria-label="Bingo club home">
+    <a class="brand" routerLink="/" aria-label="Bingo club home">
       <span class="brand-icon" aria-hidden="true">✳</span> bingo<span>club.</span>
     </a>
+    <nav aria-label="Game mode">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Player card</a>
+      <a routerLink="/host" routerLinkActive="active">Host mode</a>
+    </nav>
     <span class="top-note"><span class="live-dot"></span> A LITTLE GAME FOR EVERYONE</span>
   </header>
 
-  <main>
-    <section class="intro">
-      <div>
-        <p class="eyebrow"><span>✦</span> GOOD TIMES START HERE</p>
-        <h1>Never have <em>I ever.</em></h1>
-        <p class="intro-copy">A little honesty, a lot of laughs. Pick a card and let's play.</p>
-      </div>
-      <div class="intro-stamp" aria-hidden="true"><span>LET'S</span> PLAY <span>✳ ✳ ✳</span></div>
-    </section>
+  <router-outlet />
 
-    <section class="game-layout" aria-label="Bingo game">
-      <aside class="sidebar">
-        <div class="section-label"><span>01</span> PICK YOUR CARD</div>
-        <h2>Choose your<br>kind of fun.</h2>
-        <p class="sidebar-copy">Different cards, same great stories. Your marks stay put when you switch.</p>
-        <div class="card-options" aria-label="Choose a bingo card">
-          @for (card of cards; track card.id) {
-            <button type="button" class="card-option" [class.active]="selectedId() === card.id"
-              [attr.aria-pressed]="selectedId() === card.id" (click)="selectCard(card.id)">
-              <span class="option-number">{{ card.icon }}</span>
-              <span class="option-text"><strong>{{ card.name }}</strong><small>{{ card.subtitle }}</small></span>
-              <span class="option-arrow" aria-hidden="true">↗</span>
-            </button>
-          }
-        </div>
-        <div class="how-to">
-          <div class="how-icon" aria-hidden="true">✳</div>
-          <div><strong>How to play</strong><p>Mark what you've done. Get six in a row, column, or diagonal to win!</p></div>
-        </div>
-      </aside>
-
-      <section class="board-panel" aria-label="Selected bingo card">
-        <div class="board-header">
-          <div>
-            <div class="section-label"><span>02</span> YOUR BINGO CARD</div>
-            <h2>{{ selectedCard().name }} <span>edition</span></h2>
-            <p>Click a card if you've done it. Hover or focus to read it in full.</p>
-          </div>
-          <div class="board-actions">
-            <span class="progress"><strong>{{ selectedMarks().size }}</strong> / 36 marked</span>
-            <button type="button" class="reset" (click)="reset()" [disabled]="selectedMarks().size === 0">↺ &nbsp; Reset</button>
-          </div>
-        </div>
-
-        <div class="board-wrap">
-          <div class="board">
-            <div class="column-labels" aria-hidden="true">
-              @for (column of columns; track column) { <span>{{ column }}</span> }
-            </div>
-            <div class="squares">
-              @for (question of selectedCard().questions; track $index) {
-                <button type="button" class="square" [class.marked]="selectedMarks().has($index)"
-                  [class.winner]="winners().has($index)" [attr.aria-pressed]="selectedMarks().has($index)"
-                  [attr.aria-label]="columns[$index % 6] + (1 + ($index - $index % 6) / 6) + ': ' + question"
-                  [title]="question" (mouseenter)="preview($index)" (focus)="preview($index)"
-                  (click)="toggle($index)">
-                  <span class="square-number">{{ ($index + 1).toString().padStart(2, '0') }}</span>
-                  <span class="square-text">{{ question }}</span>
-                  @if (selectedMarks().has($index)) { <span class="check" aria-hidden="true">✓</span> }
-                </button>
-              }
-            </div>
-          </div>
-          <div class="question-preview">
-            @if (previewIndex() !== null) {
-              <strong>Card {{ previewIndex()! + 1 }}</strong>
-              <span>{{ selectedCard().questions[previewIndex()!] }}</span>
-            } @else {
-              <strong>THE QUESTION</strong>
-              <span>Hover, focus, or tap a card to see its full question here.</span>
-            }
-          </div>
-        </div>
-        <div class="game-status" [class.has-bingo]="winners().size > 0" role="status" aria-live="polite">
-          @if (winners().size > 0) {
-            <span class="status-icon" aria-hidden="true">✦</span>
-            <div><strong>BINGO! You did it!</strong><p>Six in a row. Now that's a story worth sharing.</p></div>
-          } @else {
-            <span class="status-icon" aria-hidden="true">✳</span>
-            <div><strong>Your next great story awaits.</strong><p>Complete a line of six to get bingo.</p></div>
-          }
-          <span class="status-end" aria-hidden="true">✺</span>
-        </div>
-      </section>
-    </section>
-  </main>
   <footer><span>MADE FOR THE MOMENTS IN BETWEEN.</span><span>PLAY NICE. HAVE FUN. ✦</span></footer>
 </div>

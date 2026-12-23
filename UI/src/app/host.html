@@ -1,0 +1,63 @@
+<main class="host-page">
+  <section class="host-intro">
+    <div>
+      <p class="eyebrow"><span>✦</span> HOST CONTROLS</p>
+      <h1>Keep the laughs <em>coming.</em></h1>
+      <p>Draw one random prompt at a time. Asked prompts won't come around again.</p>
+    </div>
+    <div class="counter" aria-label="Questions remaining">
+      <strong>{{ remaining() }}</strong>
+      <span>questions left</span>
+    </div>
+  </section>
+
+  <section class="prompt-panel" [class.paused]="isPaused()">
+    <div class="prompt-label">
+      <span><i aria-hidden="true"></i> {{ isPaused() ? 'ON A BREAK' : 'READY TO ASK' }}</span>
+      <span>{{ asked().size }} / {{ questions.length }} asked</span>
+    </div>
+
+    <div class="prompt-content" role="status" aria-live="polite">
+      @if (isPaused()) {
+        <span class="prompt-icon" aria-hidden="true">☕</span>
+        <h2>Take your time.</h2>
+        <p>The current prompt is hidden until you're ready to resume.</p>
+      } @else if (remaining() === 0) {
+        <span class="prompt-icon" aria-hidden="true">✦</span>
+        <h2>That's every question!</h2>
+        <p>Reset the session when the group is ready to play again.</p>
+      } @else if (currentQuestion()) {
+        <span class="prompt-icon" aria-hidden="true">“</span>
+        <p class="question">{{ currentQuestion() }}</p>
+        <small>Read it aloud, let everyone react, then draw the next one.</small>
+      } @else {
+        <span class="prompt-icon" aria-hidden="true">✳</span>
+        <h2>Ready when you are.</h2>
+        <p>Your first random question is one click away.</p>
+      }
+    </div>
+
+    <div class="host-actions">
+      <button type="button" class="secondary" (click)="toggleBreak()" [disabled]="currentQuestion() === '' || remaining() === 0">
+        {{ isPaused() ? '▶ Resume game' : '☕ Take a break' }}
+      </button>
+      <button type="button" class="primary" (click)="drawQuestion()" [disabled]="remaining() === 0 || isPaused()">
+        {{ currentQuestion() ? 'Next random question' : 'Ask first question' }} <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+  </section>
+
+  @if (storageError()) {
+    <p class="storage-error" role="alert">{{ storageError() }}</p>
+  }
+
+  <section class="session-footer">
+    <div>
+      <strong>Playing a fresh round?</strong>
+      <p>Reset clears the asked questions saved for this browser tab only.</p>
+    </div>
+    <button type="button" class="reset-session" (click)="resetSession()" [disabled]="asked().size === 0 && !storageError()">
+      ↺ Reset host session
+    </button>
+  </section>
+</main>

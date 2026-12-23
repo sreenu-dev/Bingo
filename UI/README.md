@@ -1,9 +1,14 @@
 # Bingo Club
 
-An Angular UI for the two 6-by-6 bingo cards in `Documents`. Select a card and
-click squares as questions are asked. Six marked squares in a row, column, or
-diagonal make bingo. Click a marked square to undo it or reset the current card.
-Marks are kept separately while switching cards and are cleared on page reload.
+An Angular UI for the Funny & embarrassing 6-by-6 bingo card in `Documents`.
+Click player-card squares as questions are asked. Six marked squares in a row,
+column, or diagonal make bingo. Click a marked square to undo it or reset the
+card. Player marks are cleared on page reload.
+
+Host mode (`/host`) draws random card prompts without repeating an asked question.
+The host can pause between prompts and reset the round when finished. Asked
+question indexes are stored in `sessionStorage` for the current browser tab and
+are removed by the host-session reset button.
 
 The card text is transcribed from the source images into `src/app/cards.ts`.
 Changes to the images or additional cards must also be reflected in the app.

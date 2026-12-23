@@ -1,0 +1,85 @@
+:host { display: block; }
+.intro { display: flex; justify-content: space-between; align-items: center; padding: 17px 0; }
+.eyebrow, .section-label { font-size: 9px; font-weight: 800; letter-spacing: 1.6px; }
+.eyebrow { color: #d97758; margin: 0 0 7px; }
+.eyebrow span { font-size: 15px; }
+h1, h2, p { margin: 0; }
+h1 { font-family: Georgia, serif; font-size: clamp(32px, 3.5vw, 44px); font-weight: 400; letter-spacing: -1.5px; line-height: 1; }
+h1 em { color: #df805f; font-weight: 400; }
+.intro-copy { color: #7c8980; font-size: 12px; margin-top: 7px; }
+.intro-stamp { width: 65px; height: 65px; transform: rotate(12deg); border: 1px solid #d9a681; border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #c78761; font-family: Georgia, serif; font-size: 18px; line-height: 1.2; }
+.intro-stamp span { font-family: "Segoe UI", sans-serif; font-size: 8px; font-weight: bold; letter-spacing: 2px; }
+.game-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.sidebar, .board-panel { border: 1px solid #e3e7dd; background: #fffefa; border-radius: 13px; }
+.sidebar { padding: 20px 16px; }
+.section-label { color: #97a39a; }
+.section-label span { color: #de805e; margin-right: 8px; }
+.sidebar h2 { font: 28px/1.1 Georgia, serif; letter-spacing: -.7px; margin: 20px 0 11px; }
+.sidebar-copy, .board-header p { color: #8a968e; font-size: 12px; line-height: 1.6; }
+.card-option { margin-top: 25px; padding: 13px 10px; display: flex; align-items: center; gap: 9px; background: #eff5ed; border: 1px solid #9cbb9e; border-radius: 8px; color: #3a554a; }
+.option-number { width: 30px; height: 30px; display: grid; place-items: center; flex-shrink: 0; background: #fae9dd; border-radius: 7px; color: #c78061; font: bold 10px Georgia, serif; }
+.option-text { min-width: 0; flex: 1; }
+.option-text strong, .option-text small { display: block; }
+.option-text strong { font-size: 11px; }
+.option-text small { color: #9aa79d; font-size: 10px; margin-top: 3px; }
+.option-arrow { color: #80a58a; font-size: 16px; }
+.how-to { display: flex; gap: 10px; margin-top: 32px; padding: 15px 11px; background: #fbf3e7; border-radius: 8px; }
+.how-icon { color: #dc8d5f; font-size: 22px; line-height: 1; }
+.how-to strong { font-size: 11px; }
+.how-to p { font-size: 10px; color: #9b9383; line-height: 1.55; margin-top: 5px; }
+.board-panel { min-width: 0; padding: 15px 20px; }
+.board-header { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin-bottom: 8px; }
+.board-header h2 { font: 24px Georgia, serif; margin: 4px 0 2px; letter-spacing: -.5px; }
+.board-header h2 span { color: #b2bdb2; font-style: italic; }
+.board-actions { display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+.progress { color: #9ca89e; font-size: 11px; }
+.progress strong { color: #527362; font-size: 14px; }
+.reset { border: 1px solid #e0e6dd; background: white; color: #728579; border-radius: 6px; padding: 8px 11px; font-size: 11px; font-weight: 600; }
+.reset:disabled { opacity: .5; cursor: default; }
+.board { width: 100%; max-width: 760px; margin: auto; }
+.column-labels, .squares { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+.column-labels { margin-bottom: 4px; text-align: center; color: #a7b3a8; font-size: 10px; font-weight: bold; }
+.square { min-width: 0; min-height: 66px; position: relative; display: flex; flex-direction: column; text-align: left; padding: 5px 7px; border: 1px solid #d2e3d6; border-radius: 8px; background: #f0f7f0; box-shadow: 0 2px 0 #dce7dc, 0 3px 6px #274e3c12; color: #405d4c; transition: background .15s, border-color .15s, transform .15s; }
+.square:nth-child(3n + 2) { background: #fcf1e9; border-color: #f3e1d5; color: #795b4e; }
+.square:nth-child(3n) { background: #faf6e9; border-color: #eee8d5; color: #756d50; }
+.square:hover { border-color: #8eaf9b; transform: translateY(-1px); }
+.square-number { min-height: 19px; color: #aab9a8; font-size: 9px; font-weight: 800; letter-spacing: .5px; }
+.square-text { margin: auto 0; padding-top: 5px; overflow-wrap: anywhere; font-size: 10px; font-weight: 600; line-height: 1.25; }
+.square.marked { background: #dcebdd; border-color: #8eb69a; color: #254f39; }
+.square.marked .square-text { text-decoration: line-through; text-decoration-color: #87aa90; }
+.square.winner { background: #cbe4d0; border-color: #5c9972; }
+.check { position: absolute; right: 7px; top: 6px; width: 17px; height: 17px; display: grid; place-items: center; border-radius: 50%; background: #578b69; color: white; font-size: 11px; }
+.question-preview { max-width: 760px; min-height: 29px; margin: 8px auto 0; display: flex; align-items: baseline; gap: 8px; color: #667e6e; font-size: 11px; line-height: 1.3; }
+.question-preview strong { flex-shrink: 0; color: #d97758; font-size: 9px; text-transform: uppercase; letter-spacing: .5px; }
+.game-status { display: flex; align-items: center; gap: 12px; background: #f5f7ef; border: 1px solid #e8eee1; border-radius: 8px; padding: 7px 12px; margin-top: 4px; }
+.game-status.has-bingo { background: #e3f2e3; border-color: #a7cdae; }
+.status-icon { font-size: 23px; color: #d79467; }
+.game-status strong { font-size: 12px; }
+.game-status p { color: #99a59a; font-size: 10px; margin-top: 4px; }
+.status-end { color: #c9d8c6; font-size: 24px; margin-left: auto; }
+@media (max-width: 800px) {
+  .game-layout { grid-template-columns: 1fr; }
+  .sidebar { padding: 12px; }
+  .sidebar h2 br { display: none; }
+  .sidebar h2, .sidebar-copy, .how-to { display: none; }
+  .card-option { margin-top: 8px; }
+  .board-panel { padding: 12px; }
+  .intro { padding: 13px 0; }
+}
+@media (max-width: 500px) {
+  .intro-stamp { display: none; }
+  .intro { padding: 8px 0; }
+  .intro h1 { font-size: 25px; }
+  .eyebrow, .intro-copy, .board-header p, .option-text small { display: none; }
+  .sidebar { padding: 8px; }
+  .card-option { margin-top: 5px; padding: 5px; }
+  .option-number { width: 25px; height: 25px; }
+  .board-header { align-items: center; }
+  .board-header h2 { font-size: 16px; }
+  .board-actions { gap: 6px; }
+  .reset { padding: 6px; }
+  .column-labels, .squares { gap: 3px; }
+  .square { min-height: 58px; padding: 4px; border-radius: 6px; }
+  .square-number { min-height: 13px; font-size: 8px; }
+  .check { right: 3px; top: 3px; width: 13px; height: 13px; font-size: 9px; }
+}

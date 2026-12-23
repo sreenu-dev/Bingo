@@ -1,4 +1,4 @@
-export type CardId = 'corporate' | 'funny';
+export type CardId = 'funny';
 
 export interface BingoCard {
   id: CardId;
@@ -10,50 +10,6 @@ export interface BingoCard {
 
 // Transcribed in row order from the corresponding cards in Documents.
 export const CARDS: readonly BingoCard[] = [
-  {
-    id: 'corporate',
-    name: 'Corporate',
-    subtitle: 'Office edition',
-    icon: '01',
-    questions: [
-      'Replied "As per my last email"',
-      'Talked for a full minute while on mute',
-      'Sent an email forgetting the attachment',
-      'Pretended my Wi-Fi was lagging to drop off',
-      'Fallen asleep in an all-hands meeting',
-      'Used "circle back" or "touch base" unironically',
-      'Accidentally hit "Reply All" on a thread',
-      'Kept camera off because I was in pajamas',
-      'Worked from my bed for an entire day',
-      'Took a work call from the car or grocery store',
-      'Sent a Slack/Teams message to the wrong person',
-      'Nodded along when I had no idea what was discussed',
-      'Sat through a meeting that should have been an email',
-      'Said "Can everyone see my screen?"',
-      'Blocked off fake "focus time" on my calendar',
-      'Eaten lunch on camera/mic during a call',
-      'Pretended to know an acronym I had to Google',
-      'Browsed job postings during working hours',
-      "Forgot a coworker's name while speaking to them",
-      'Sent an email with a glaring typo in the greeting',
-      'Claimed "Sorry, in a meeting" to avoid a call',
-      'Survived an awkward virtual icebreaker game',
-      'Wiggled my mouse to keep my status "active"',
-      'Took office pens/supplies home for personal use',
-      'Checked work emails while on vacation',
-      'Pretended to be typing intensely when a boss walked by',
-      'Online shopped during a boring status meeting',
-      'Muted my audio to groan or sigh out loud',
-      'Said "Let\'s take this offline" to stop talking',
-      "Silently judged someone's slide deck fonts",
-      'Took a "sick day" when I was completely fine',
-      'Almost shared the wrong screen during a presentation',
-      'Spent an entire meeting thinking about lunch',
-      'Drank 4+ cups of coffee before 1 PM',
-      'Left early on a Friday and hoped nobody noticed',
-      'Celebrated when a meeting was cancelled',
-    ],
-  },
   {
     id: 'funny',
     name: 'Funny & embarrassing',
